@@ -1,0 +1,33 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!--
+  mDNS/Avahi Service Advertisement for Task Relay
+
+  This allows Google Home's Local Home SDK to discover the Pi on the LAN.
+
+  Install:
+    sudo cp task-relay.service /etc/avahi/services/
+    sudo systemctl restart avahi-daemon
+
+  Verify:
+    avahi-browse -r _task-relay._tcp
+-->
+<service-group>
+  <name replace-wildcards="yes">Task Relay on %h</name>
+
+  <service>
+    <type>_task-relay._tcp</type>
+    <port>5000</port>
+    <txt-record>version=3.0.0</txt-record>
+    <txt-record>device_id=task-relay-local</txt-record>
+    <txt-record>arch=native-google-voice</txt-record>
+  </service>
+
+  <!-- Also advertise as HTTP service for generic discovery -->
+  <service>
+    <type>_http._tcp</type>
+    <port>5000</port>
+    <txt-record>path=/health</txt-record>
+    <txt-record>app=task-relay</txt-record>
+  </service>
+</service-group>

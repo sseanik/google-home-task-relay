@@ -1,0 +1,6 @@
+name = "task-relay"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# Set secrets via: wrangler secret put PI_TUNNEL_URL
+# Set secrets via: wrangler secret put PI_TOKEN

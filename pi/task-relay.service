@@ -1,0 +1,50 @@
+# Google Home Task Relay - Systemd Service Template
+#
+# The install.sh script generates the actual service file with your paths.
+# If installing manually, replace the placeholders below and copy to:
+#   sudo cp task-relay.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable task-relay
+
+[Unit]
+Description=Google Home Task Relay Server
+Documentation=https://github.com/sseanik/google-home-task-relay
+After=network.target network-online.target avahi-daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%USER%
+WorkingDirectory=%INSTALL_DIR%
+
+# Configuration loaded from .env file
+EnvironmentFile=%CONFIG_DIR%/.env
+
+# Run with waitress (production WSGI server)
+# threads=2 optimized for Pi Zero W single-core CPU
+ExecStart=%VENV_DIR%/bin/python -c "from waitress import serve; from server import app, initialize; initialize(); serve(app, host='0.0.0.0', port=5000, threads=2)"
+
+# Alternative: Run directly with Flask (development)
+# ExecStart=%VENV_DIR%/bin/python server.py
+
+# Restart policy
+Restart=always
+RestartSec=5
+TimeoutStartSec=60
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=task-relay
+
+# Resource limits (optimized for Pi Zero W - 512MB RAM)
+MemoryMax=256M
+CPUQuota=90%
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%INSTALL_DIR% %CONFIG_DIR% /mnt/ramdisk
+
+[Install]
+WantedBy=multi-user.target

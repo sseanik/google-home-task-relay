@@ -1,0 +1,16 @@
+# Task Relay Pi Server Dependencies
+
+# Core
+flask>=2.0
+
+# Google Cloud
+google-cloud-texttospeech>=2.0
+google-api-python-client>=2.0
+google-auth>=2.0
+google-auth-oauthlib>=1.0
+
+# Chromecast
+pychromecast>=13.0
+
+# Image generation for Nest Hub display
+Pillow>=10.0

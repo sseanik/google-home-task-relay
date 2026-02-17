@@ -1,0 +1,47 @@
+# Runtime data
+logs/
+audio-cache/
+state.pkl
+tasks.json
+tasks_cache.json
+
+# Python
+*.pyc
+*.py[cod]
+*$py.class
+__pycache__/
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.delete
+
+# Google credentials (NEVER commit these!)
+client_secret*.json
+credentials.json
+tasks_credentials.json
+device_config.json
+*-key.json
+tts-key.json
+
+# Personal test scripts
+test_*.sh
+
+# Local Home SDK build
+local-home-app/node_modules/
+local-home-app/dist/
+local-home-app/*.tsbuildinfo
+
+# Cloudflare
+.wrangler/
+cloudflare/.dev.vars
