@@ -89,12 +89,13 @@ class NotificationManager:
 
         self._reminder_task = task_title
         self._reminder_stop = threading.Event()
+        stop_event = self._reminder_stop  # Local capture for this thread
 
         def _reminder_loop():
-            while not self._reminder_stop.is_set():
+            while not stop_event.is_set():
                 # Wait for interval (interruptible)
-                self._reminder_stop.wait(timeout=TASK_REMINDER_INTERVAL)
-                if self._reminder_stop.is_set():
+                stop_event.wait(timeout=TASK_REMINDER_INTERVAL)
+                if stop_event.is_set():
                     break
                 # Still on the same task after interval
                 self.send(
